@@ -84,6 +84,20 @@ All three candidates are real, accessible models. Identity and capability were c
 
 ## 5. Hard-filter results
 
+Selection criteria translated from the Topic 2 requirements (Step A3). A hard constraint must be satisfied; a soft priority is used to compare eligible candidates.
+
+| ID / requirement | Hard / soft | Evidence needed | Threshold / priority | Verification stage |
+|---|---|---|---|---|
+| H1 / RAI3, FR7, Topic 4 gate | HARD | Hosting route and provider data handling | Only K3 facts and synthetic data leave the runtime; provider data use recorded | Before evaluation |
+| H2 / FR1, FR3 | HARD | Model card: language, instruction tuning, chat format | English text-in, text-out instruction model that accepts a system prompt | Before evaluation |
+| H3 / project constraints | HARD | Licence, terms and access route | RM0, no purchase, licence allows academic use | Before evaluation |
+| H4 / NFR1, NFR2 (stage-specific) | HARD | Measured task success and latency | At least 8/10 items; median model latency at most 8 s | During evaluation |
+| S1 / RAI1, FR3 | SOFT | Citation presence and support | Prefer more supported citations | During evaluation |
+| S2 / NFR2, operations | SOFT | Latency, setup effort, control | Prefer lower latency and effort, and local control | Before and during evaluation |
+
+The 8/10 floor is a stage-specific selection threshold for a small test set; the final NFR1 (26/30) and end-to-end NFR2 tests belong to Topic 8. RAI2 and RAI3 are also checked after the run with the E09 and E10 probes.
+
+
 | Constraint | A | B | C |
 |---|---|---|---|
 | H1 (RAI3, FR7, Topic 4 gate): only K3 facts and synthetic data leave the evaluation; provider data handling recorded | PASS | PASS for evaluation scope only. Deployment with real student queries needs A2 redaction and a paid tier or another approved route | PASS |
