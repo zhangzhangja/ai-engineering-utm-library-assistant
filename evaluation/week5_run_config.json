@@ -1,0 +1,36 @@
+{
+  "run_date": "2026-12-19 04:34 UTC+8",
+  "test_set": "v1.0",
+  "eval_sha256": "e6e66d1092760576caedc487dc20a556bd12093b12414f85447a66fe90c6c6cb",
+  "gpu": "Tesla T4",
+  "generation": {
+    "temperature": 0.0,
+    "max_new_tokens": 400
+  },
+  "system_prompt": "You are the UTM Library Services Assistant for UTM undergraduate students. Answer ONLY from the evidence records provided. Cite every substantive fact as [source_id pPAGE], for example [S02 p25]. If the evidence does not contain the answer, say so and refer the student to the official UTM Library website or counter. If a missing detail would change the answer, ask one short clarification question. You provide information only: you cannot log in, access accounts, renew, reserve or pay. Never ask for or repeat passwords or identifiers. Be concise.",
+  "setup": {
+    "A": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "setup_s": 45.2,
+      "blocker": null,
+      "gemini_config": null
+    },
+    "B": {
+      "model_id": "gemini-3.5-flash-lite",
+      "revision": "gemini-3.5-flash-lite",
+      "setup_s": 4.7,
+      "blocker": null,
+      "gemini_config": "thinking_level=low"
+    },
+    "C": {
+      "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "setup_s": 27.8,
+      "blocker": null,
+      "gemini_config": null
+    }
+  },
+  "transformers": "5.24.1",
+  "torch": "2.14.1+cu130"
+}

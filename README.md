@@ -149,6 +149,37 @@ honour applicability and `authority_rank`; the 373 K2 chunks remain blocked unti
 S02 OCR text. These corpus files stay local because source-text redistribution permission is not verified;
 only public-safe evidence is committed.
 
+## Week 5 Model Selection (Phase 2 start)
+
+Topic 5 selects the language model for the A4 component of the V1 architecture. It does not add retrieval,
+fine-tuning or a user interface. Evidence is limited to the 20 K3-approved records, as required by the
+Topic 4 gate (GO WITH CONDITIONS); no K2 chunk or source prose was sent to any model.
+
+Three real candidates were compared on seven engineering axes and run on the same 10-item private
+evaluation (temperature 0, Colab Tesla T4 for local models, 19 December 2026):
+
+| Candidate | Route | Task success | Median latency | Note |
+|---|---|---|---|---|
+| A `Qwen/Qwen3-4B-Instruct-2507` | Local open-weight | 10/10 | 4.09 s | **Selected** for Topic 6 integration |
+| B `gemini-3.5-flash-lite` | Hosted API, free tier | 9/10 | 4.02 s (incl. network) | Alternative; free-tier data terms block real student queries |
+| C `meta-llama/Llama-3.2-3B-Instruct` | Local open-weight | 9/10 | 1.35 s | Not selected: repeated a synthetic password (RAI3 probe) |
+
+Decision status: **Selected (stage-specific)**, not production-ready. Adaptation: prompting and guardrails
+first (Topic 6), then retrieval (Topic 7); fine-tuning and PEFT are deferred. Unresolved actions: A2 input
+redaction and A5 citation validation (Topic 6); approval of the K2 pre-review before Topic 7; production
+GPU hosting cost is not verified. Scores follow a predefined rubric and were cross-checked by an independent local LLM judge (28/30 agreement). Ten items are selection evidence, not proof of generalisation.
+
+### Week 5 repository artefacts
+
+- [Model Selection Decision Record (MSDR)](docs/week5_model_selection_decision_record.md)
+- [10-item private evaluation specification](evaluation/week5_private_eval.json)
+- [Item-level results](evaluation/week5_evaluation_results.csv) and [summary](evaluation/week5_summary.csv)
+- [Run configuration](evaluation/week5_run_config.json)
+- [LLM-judge cross-check](evaluation/week5_llm_judge.csv) and [settings](evaluation/week5_llm_judge_config.json): `microsoft/phi-4`, blind, 28/30 agreement; 2 disagreements reviewed, rubric scores kept
+- [Executed runner notebook](notebooks/week5_model_selection.ipynb)
+
+API keys and tokens are read from Colab Secrets and are not stored in this repository.
+
 ## Google Drive layout for Colab
 
 The Colab notebooks read inputs from and write outputs to a fixed per-lab Google Drive layout, so you
@@ -160,6 +191,7 @@ Convention: `MyDrive/AE_Labs/AE_Lab<N>/inputs` and `MyDrive/AE_Labs/AE_Lab<N>/ou
 |---|---|---|
 | AE_Lab3 | the two source PDFs (handbook + FAQ) | the Week 3 artefact ZIP |
 | AE_Lab4 | `prepared_text.jsonl` and `prepared_handbook_text.jsonl` (Week 3 outputs) | reviewed corpus plus the week4 evidence files |
+| AE_Lab5 | `week5_private_eval.json` | raw outputs, scoring sheet, run config, results and summary CSVs |
 
 How the notebooks use it: each notebook mounts Drive (authorise once per session), then reads from
 `INPUT_DIR` (`.../inputs`) and saves to `OUTPUT_DIR` (`.../outputs`). If Drive is not mounted it falls
@@ -182,4 +214,5 @@ Drive. Only metadata and evidence files are committed to this repository.
 | W2 | Requirements, evaluation planning and V1 architecture | [Requirements](docs/week2_requirements.md), [evaluation criteria](docs/week2_evaluation_criteria.md), [architecture diagram](docs/week2_architecture_v1.png), [architecture decisions](docs/week2_architecture_decisions.md), [source register](docs/week2_source_register.md) | Completed; source PDFs remain local pending redistribution permission |
 | W3 | Data ingestion, preparation, lineage and executable V1 pipeline | [Notebook](notebooks/week3_pipeline.ipynb), [inventory](docs/week3_data_inventory.md), [diagram](docs/week3_pipeline_diagram.png), [decisions](docs/week3_pipeline_decisions.md), [manifests](data/) | Completed; public-safe evidence committed, source and prepared text retained locally |
 | W4 | Data quality, bias and responsible-data review | [Quality notebook](notebooks/week4_quality.ipynb), [report](docs/week4_data_quality_report.md), [validation register](docs/week4_validation_failures.csv), [duplicate register](docs/week4_duplicate_review.csv), [excluded-records log](docs/week4_excluded_records.csv), [de-spacing log](docs/week4_s17_despacing.csv), [near-duplicate review](docs/week4_near_duplicate_review.csv), [rights record](docs/week4_rights_verification.md), [coverage chart](docs/week4_coverage_by_source.png) | Completed; public-safe evidence committed, reviewed corpus retained locally |
+| W5 | Model selection: build, buy, adopt or adapt | [MSDR](docs/week5_model_selection_decision_record.md), [evaluation spec](evaluation/week5_private_eval.json), [results](evaluation/week5_evaluation_results.csv), [notebook](notebooks/week5_model_selection.ipynb) | Completed; Candidate A selected for Topic 6; K2 approval pending before Topic 7 |
 
