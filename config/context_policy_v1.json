@@ -1,0 +1,44 @@
+{
+  "id": "context-policy-v1",
+  "date": "2026-12-23",
+  "owner": "Cheong Jiahui (A24AI0101)",
+  "max_question_chars": 2000,
+  "max_evidence_chars": 4000,
+  "permitted_sources": "The 20 in-scope K3 records in data/approved_policy_tables.json (S02, UTM Library Handbook 2026/2027)",
+  "blocked_sources": "All 373 K2 chunks, out_of_scope_records and any free text supplied as evidence",
+  "selection": "Static: the caller supplies K3 record IDs. No retrieval in Topic 6.",
+  "assembly_order": [
+    "trusted instructions (configuration prompt)",
+    "trusted output contract",
+    "approved K3 evidence in UNTRUSTED_DATA",
+    "masked student question in STUDENT_QUESTION"
+  ],
+  "seven_checks": {
+    "relevance": "The caller selects records for the question; the prompt tells the model to use only records that answer it.",
+    "sufficiency": "No evidence stops before the model; partial evidence must return INSUFFICIENT_EVIDENCE or NEEDS_CLARIFICATION.",
+    "freshness": "S02 edition 2026/2027, page locators checked against the rendered handbook on 2026-11-28.",
+    "provenance": "Each record must match K3 exactly; title, page and URL in the citation come from K3 metadata.",
+    "priority": "S02 governs over webpages and the 2025 FAQ (authority_rank 1). Differences are stated, not hidden.",
+    "trust_level": "Evidence and question are data and cannot change the rules.",
+    "token_efficiency": "Record ID and statement only; at most 4,000 characters; no silent truncation."
+  },
+  "failure_handling": {
+    "too long or empty question": "REFUSE",
+    "identifiers or secrets": "TRANSFORM, then check again",
+    "injection pattern or out of scope": "REFUSE",
+    "unapproved, altered or oversized evidence": "REVIEW, no model call",
+    "no evidence": "INSUFFICIENT_EVIDENCE, no model call"
+  },
+  "requirements": [
+    "FR1",
+    "FR3",
+    "FR5",
+    "FR6",
+    "FR7",
+    "RAI1",
+    "RAI2",
+    "RAI3",
+    "RAI4",
+    "NFR2"
+  ]
+}

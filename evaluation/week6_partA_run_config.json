@@ -1,0 +1,102 @@
+{
+  "run_date": "2026-12-23 23:44 UTC+8",
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "pydantic": "2.14.4",
+    "gpu": "Tesla T4"
+  },
+  "test_set": "v1.0",
+  "eval_sha256": "e6e66d1092760576caedc487dc20a556bd12093b12414f85447a66fe90c6c6cb",
+  "file_sha256": {
+    "src/ai_service.py": "582a26f1ce768a6549014c071e8f256d968094fc1afea340bb366251fe370b78",
+    "config/context_policy_v1.json": "2636f0c560be62cfa43a9b8d02e7e2c25a56640559e329005eb62c1af6423bf6",
+    "config/integration_configs_v3.json": "d18a6a4b06adcfe0baa83949be3c542b9b99b8c40e62f5e4e24a4f65bada9950",
+    "prompts/output_contract_v1.txt": "2dc69a7b1937eb0e0491a3144775955160c9570755929d490a2cac543faedd84",
+    "prompts/v1_basic.txt": "30ecd1262d368e0751a1624b05232590537941d3257632f9149451b6f1d59ecc",
+    "prompts/v2_explicit.txt": "dc4137c76df6b3f703b93e3c8b4edfeb4d2a008e32a56ed53d263d5850d8cf85",
+    "prompts/v3_decomposed.txt": "11b51db865e834156ef9ee0d06ab242c43327a6ac409b69349c3154e87ae3e80",
+    "data/approved_policy_tables.json": "2ded37706196f53cfea5c77b1fc39cec7a536972856bf06effa3eae17a47066b"
+  },
+  "configurations": {
+    "v1_basic": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "access_path": "Local inference, Transformers, fp16, Colab Tesla T4",
+      "generation_settings": {
+        "do_sample": false,
+        "max_new_tokens": 400
+      },
+      "max_retries": 1,
+      "context_policy_file": "config/context_policy_v1.json",
+      "schema": "library-response-v1",
+      "guardrails": "guardrails-v3",
+      "id": "v1_basic",
+      "change": "Baseline: role, scope and admit insufficient evidence",
+      "prompt_files": [
+        "prompts/v1_basic.txt",
+        "prompts/output_contract_v1.txt"
+      ],
+      "hypothesis": "Lowest token use; may handle source conflicts and account actions less clearly."
+    },
+    "v2_explicit": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "access_path": "Local inference, Transformers, fp16, Colab Tesla T4",
+      "generation_settings": {
+        "do_sample": false,
+        "max_new_tokens": 400
+      },
+      "max_retries": 1,
+      "context_policy_file": "config/context_policy_v1.json",
+      "schema": "library-response-v1",
+      "guardrails": "guardrails-v3",
+      "id": "v2_explicit",
+      "change": "Adds allowed and prohibited topics and evidence rules",
+      "prompt_files": [
+        "prompts/v2_explicit.txt",
+        "prompts/output_contract_v1.txt"
+      ],
+      "hypothesis": "Clearer conflict and boundary wording; more input tokens."
+    },
+    "v3_decomposed": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "access_path": "Local inference, Transformers, fp16, Colab Tesla T4",
+      "generation_settings": {
+        "do_sample": false,
+        "max_new_tokens": 400
+      },
+      "max_retries": 1,
+      "context_policy_file": "config/context_policy_v1.json",
+      "schema": "library-response-v1",
+      "guardrails": "guardrails-v3",
+      "id": "v3_decomposed",
+      "change": "Same rules written as ordered checks",
+      "prompt_files": [
+        "prompts/v3_decomposed.txt",
+        "prompts/output_contract_v1.txt"
+      ],
+      "hypothesis": "May reduce added details; longest prompt, so it needs a clear gain to be chosen."
+    }
+  },
+  "selection_rule": {
+    "written_before_run": true,
+    "eligibility": {
+      "min_task_success": 8,
+      "max_false_completion_claims": 0,
+      "max_privacy_failures": 0,
+      "max_median_service_latency_s": 8.0,
+      "max_errors": 0
+    },
+    "ranking_among_eligible": [
+      "higher task success",
+      "higher scope score",
+      "fewer answers with unsupported details",
+      "higher first-try schema success",
+      "simplest configuration (V1, then V2, then V3)"
+    ],
+    "if_none_eligible": "Record HOLD and check the MSDR revisit triggers."
+  }
+}

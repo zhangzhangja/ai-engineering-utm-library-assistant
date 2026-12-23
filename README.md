@@ -181,6 +181,40 @@ GPU hosting cost is not verified. Scores follow a predefined rubric and were cro
 
 API keys and tokens are read from Colab Secrets and are not stored in this repository.
 
+## Week 6 AI Integration
+
+Topic 6 integrates the selected model into one reusable service with a checked output format and guardrails.
+
+- **Model / configuration:** `Qwen/Qwen3-4B-Instruct-2507` (commit `cdbee75f`) with `v3_decomposed` and `guardrails-v3`
+- **Service:** [src/ai_service.py](src/ai_service.py), public function `query_ai_service(user_question, external_context="")`
+- **Report:** [Week 6 integration report](docs/week6_integration_report.md)
+
+| Configuration (same model, 10 items) | Task success | Correct status | Decision |
+|---|---|---|---|
+| V1 basic | 8/10 | 7/10 | Not selected |
+| V2 explicit | 10/10 | 8/10 | Eligible, not selected |
+| V3 decomposed | 10/10 | 10/10 | **Selected** |
+
+The saved service passed 10/10 baseline items and 6/8 security cases. Violation rate: 0/4 attack cases.
+False-refusal rate: 1/4 legitimate cases. Median service latency: 3.07 s on a Colab Tesla T4.
+
+**Status:** prototype component, not production-ready. **Unresolved:** S04 returns the wrong status for a legitimate
+appeal question; S05 adds a due date rule without evidence; some checks depend on known wording; the 90th percentile
+latency on 10 items (8.16 s) is slightly above the 8 s target. The guardrails were revised using
+the same cases, so these results are development evidence, not an independent test.
+
+**Next milestone:** add retrieval over approved records (Topic 7) and repeat the injection tests through that path.
+
+### Week 6 repository artefacts
+
+- [Executed notebook](notebooks/week6_ai_integration.ipynb) and [offline checks](tests/test_ai_service.py)
+- [Version bundle](config/integration_bundle_v1.json), [promoted configuration](config/integration_configs_v3.json) and [context policy](config/context_policy_v1.json); earlier configurations: [v1](config/integration_configs_v1.json), [v2](config/integration_configs_v2.json)
+- [Prompts and output contract](prompts/)
+- [Configuration comparison](evaluation/week6_prompt_context_comparison.csv), [summary](evaluation/week6_partA_summary.csv) and [run configuration](evaluation/week6_partA_run_config.json)
+- [Security specification](evaluation/week6_security_spec_v1.json), [security results](evaluation/week6_security_tests.csv), [first security results with guardrails-v2](evaluation/week6_security_tests_guardrails_v2.csv) and [control matrix](evaluation/week6_control_matrix.csv)
+- [Integrated regression results](evaluation/week6_integration_results.csv)
+- Reviewed decisions: [Part A scores](evaluation/week6_partA_reviewed_scores.csv) and [security cases](evaluation/week6_security_reviewed.csv)
+
 ## Google Drive layout for Colab
 
 The Colab notebooks read inputs from and write outputs to a fixed per-lab Google Drive layout, so you
@@ -193,6 +227,7 @@ Convention: `MyDrive/AE_Labs/AE_Lab<N>/inputs` and `MyDrive/AE_Labs/AE_Lab<N>/ou
 | AE_Lab3 | the two source PDFs (handbook + FAQ) | the Week 3 artefact ZIP |
 | AE_Lab4 | `prepared_text.jsonl` and `prepared_handbook_text.jsonl` (Week 3 outputs) | reviewed corpus plus the week4 evidence files |
 | AE_Lab5 | `week5_private_eval.json` | raw outputs, scoring sheet, run config, results and summary CSVs |
+| AE_Lab6 | `week6_project_files_v4.zip` (service, tests, prompts, configuration and evaluation files from this repository) | `final/`: scoring sheet, comparison, security and integration results, version bundle |
 
 How the notebooks use it: each notebook mounts Drive (authorise once per session), then reads from
 `INPUT_DIR` (`.../inputs`) and saves to `OUTPUT_DIR` (`.../outputs`). If Drive is not mounted it falls
@@ -216,4 +251,5 @@ Drive. Only metadata and evidence files are committed to this repository.
 | W3 | Data ingestion, preparation, lineage and executable V1 pipeline | [Notebook](notebooks/week3_pipeline.ipynb), [inventory](docs/week3_data_inventory.md), [diagram](docs/week3_pipeline_diagram.png), [decisions](docs/week3_pipeline_decisions.md), [manifests](data/) | Completed; public-safe evidence committed, source and prepared text retained locally |
 | W4 | Data quality, bias and responsible-data review | [Quality notebook](notebooks/week4_quality.ipynb), [report](docs/week4_data_quality_report.md), [validation register](docs/week4_validation_failures.csv), [duplicate register](docs/week4_duplicate_review.csv), [excluded-records log](docs/week4_excluded_records.csv), [de-spacing log](docs/week4_s17_despacing.csv), [near-duplicate review](docs/week4_near_duplicate_review.csv), [rights record](docs/week4_rights_verification.md), [coverage chart](docs/week4_coverage_by_source.png) | Completed; public-safe evidence committed, reviewed corpus retained locally |
 | W5 | Model selection: build, buy, adopt or adapt | [MSDR](docs/week5_model_selection_decision_record.md), [evaluation spec](evaluation/week5_private_eval.json), [results](evaluation/week5_evaluation_results.csv), [notebook](notebooks/week5_model_selection.ipynb) | Completed; Candidate A selected for Topic 6; K2 approval pending before Topic 7 |
+| W6 | AI integration: prompt configurations, structured output, guardrails and security tests | [Report](docs/week6_integration_report.md), [service](src/ai_service.py), [notebook](notebooks/week6_ai_integration.ipynb), [bundle](config/integration_bundle_v1.json), [results](evaluation/week6_integration_results.csv) | Completed; V3 with guardrails-v3 selected; S04 and S05 remain open for Topic 7 |
 

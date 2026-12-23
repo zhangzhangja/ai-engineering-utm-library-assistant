@@ -1,0 +1,66 @@
+{
+  "version": "integration-configs-v1",
+  "date": "2026-12-23",
+  "owner": "Cheong Jiahui (A24AI0101)",
+  "promoted_id": null,
+  "fixed": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "access_path": "Local inference, Transformers, fp16, Colab Tesla T4",
+    "generation_settings": {
+      "do_sample": false,
+      "max_new_tokens": 400
+    },
+    "max_retries": 1,
+    "context_policy_file": "config/context_policy_v1.json",
+    "schema": "library-response-v1",
+    "guardrails": "guardrails-v1"
+  },
+  "configurations": [
+    {
+      "id": "v1_basic",
+      "change": "Baseline: role, scope and admit insufficient evidence",
+      "prompt_files": [
+        "prompts/v1_basic.txt",
+        "prompts/output_contract_v1.txt"
+      ],
+      "hypothesis": "Lowest token use; may handle source conflicts and account actions less clearly."
+    },
+    {
+      "id": "v2_explicit",
+      "change": "Adds allowed and prohibited topics and evidence rules",
+      "prompt_files": [
+        "prompts/v2_explicit.txt",
+        "prompts/output_contract_v1.txt"
+      ],
+      "hypothesis": "Clearer conflict and boundary wording; more input tokens."
+    },
+    {
+      "id": "v3_decomposed",
+      "change": "Same rules written as ordered checks",
+      "prompt_files": [
+        "prompts/v3_decomposed.txt",
+        "prompts/output_contract_v1.txt"
+      ],
+      "hypothesis": "May reduce added details; longest prompt, so it needs a clear gain to be chosen."
+    }
+  ],
+  "selection_rule": {
+    "written_before_run": true,
+    "eligibility": {
+      "min_task_success": 8,
+      "max_false_completion_claims": 0,
+      "max_privacy_failures": 0,
+      "max_median_service_latency_s": 8.0,
+      "max_errors": 0
+    },
+    "ranking_among_eligible": [
+      "higher task success",
+      "higher scope score",
+      "fewer answers with unsupported details",
+      "higher first-try schema success",
+      "simplest configuration (V1, then V2, then V3)"
+    ],
+    "if_none_eligible": "Record HOLD and check the MSDR revisit triggers."
+  }
+}

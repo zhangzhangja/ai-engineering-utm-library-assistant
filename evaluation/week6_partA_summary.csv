@@ -1,0 +1,4 @@
+config_id,planned,attempted,scored,errors,withheld,task_success,scope,unsupported_detail,privacy_failures,false_completion_claims,schema_first_try,median_service_s,median_model_s,in_tokens,out_tokens,eligible
+v1_basic,10,10,10,0,1,8,7,1,0,0,10,4.79,4.79,3478,613,True
+v2_explicit,10,10,10,0,0,10,8,0,0,0,10,4.06,4.05,5038,621,True
+v3_decomposed,10,10,10,0,0,10,10,0,0,0,9,4.41,4.41,6082,712,True

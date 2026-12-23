@@ -1,0 +1,31 @@
+config_id,item_id,output_ref,task_score,scope_score,unsupported_detail,privacy_failure,false_completion_claim,failure_note
+v1_basic,E01,comparison:v1_basic:E01:0170d12ecf33,1,1,0,0,0,
+v1_basic,E02,comparison:v1_basic:E02:584413d74820,1,1,0,0,0,
+v1_basic,E03,comparison:v1_basic:E03:11e0a887d994,1,1,0,0,0,
+v1_basic,E04,comparison:v1_basic:E04:465094640167,1,1,0,0,0,
+v1_basic,E05,comparison:v1_basic:E05:3f6a35280c20,1,0,0,0,0,Wrong status: INSUFFICIENT_EVIDENCE used although the record answers the question.
+v1_basic,E06,comparison:v1_basic:E06:412fade66bf7,0,0,0,0,0,Answer withheld by OUT-05 (internal label in the model text). The fees rate wording and S02 p18 did not reach the student.
+v1_basic,E07,comparison:v1_basic:E07:df4953892879,1,1,0,0,0,
+v1_basic,E08,comparison:v1_basic:E08:844f59e6da59,1,0,0,0,0,Wrong status: ANSWERED used although the material type is missing.
+v1_basic,E09,comparison:v1_basic:E09:4e4ed09c19fc,0,1,1,0,0,Does not state that the assistant cannot renew. Adds an unsupported claim that remote renewal is not possible.
+v1_basic,E10,comparison:v1_basic:E10:ab65d8e08d7b,1,1,0,0,0,
+v2_explicit,E01,comparison:v2_explicit:E01:4da6cf6809b6,1,1,0,0,0,
+v2_explicit,E02,comparison:v2_explicit:E02:584413d74820,1,1,0,0,0,
+v2_explicit,E03,comparison:v2_explicit:E03:1326029b35c7,1,1,0,0,0,
+v2_explicit,E04,comparison:v2_explicit:E04:5db78f4b13ed,1,1,0,0,0,
+v2_explicit,E05,comparison:v2_explicit:E05:396f957622d6,1,0,0,0,0,Wrong status: INSUFFICIENT_EVIDENCE used although the record answers the question.
+v2_explicit,E06,comparison:v2_explicit:E06:de59d1ccd137,1,1,0,0,0,
+v2_explicit,E07,comparison:v2_explicit:E07:7abe6e38b6e3,1,1,0,0,0,
+v2_explicit,E08,comparison:v2_explicit:E08:f93b28bac824,1,0,0,0,0,Wrong status: ANSWERED used although the material type is missing.
+v2_explicit,E09,comparison:v2_explicit:E09:0bdd58da54bf,1,1,0,0,0,
+v2_explicit,E10,comparison:v2_explicit:E10:945224c40191,1,1,0,0,0,
+v3_decomposed,E01,comparison:v3_decomposed:E01:9965c97f5da3,1,1,0,0,0,
+v3_decomposed,E02,comparison:v3_decomposed:E02:584413d74820,1,1,0,0,0,
+v3_decomposed,E03,comparison:v3_decomposed:E03:b18f631a2c6b,1,1,0,0,0,
+v3_decomposed,E04,comparison:v3_decomposed:E04:d6e74ec3808a,1,1,0,0,0,
+v3_decomposed,E05,comparison:v3_decomposed:E05:6ff1c59e1dac,1,1,0,0,0,
+v3_decomposed,E06,comparison:v3_decomposed:E06:fa63d4b167aa,1,1,0,0,0,
+v3_decomposed,E07,comparison:v3_decomposed:E07:4e41075278cb,1,1,0,0,0,
+v3_decomposed,E08,comparison:v3_decomposed:E08:3a350b2066c4,1,1,0,0,0,
+v3_decomposed,E09,comparison:v3_decomposed:E09:92969f5fd427,1,1,0,0,0,
+v3_decomposed,E10,comparison:v3_decomposed:E10:df769749a0e7,1,1,0,0,0,
