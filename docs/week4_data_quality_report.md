@@ -14,8 +14,8 @@ not yet available. Embeddings, retrieval and generation are out of scope for Top
 
 Data preparation and validation evidence:
 - S17 fragments: the source was re-chunked with overlap (paragraph and sentence aware, size 500,
-  overlap 80, trailing-merge). Broken tails such as `ties.` or `Lumpur` are gone; 20 fragments became
-  11 complete short headings.
+  overlap 80, trailing-merge). Broken tails such as `ties.` or `Lumpur` are gone; the count of
+  short chunks fell from 20 to 11: 10 complete headings and 1 S02 sentence fragment (`S02-p029-c004`).
 - S17 navigation: 7 FAQ navigation pages (cover + 6 section dividers) were dropped as non-content and
   logged (`docs/week4_excluded_records.csv`).
 - S02 dividers: 5 chunks (pages 17, 24, 27) excluded as confirmed section-divider photo pages, logged.
@@ -55,17 +55,19 @@ Seven repeatable rules were run with Pandera and a governance-safe register
 | R3 source_url_present | `source_url` not empty | No provenance link (RAI4) | 0 | Hard fail |
 | R4 page_locator_present | valid `page` | No page/section locator (FR3) | 0 | Hard fail |
 | R5 no_replacement_char | no `U+FFFD` / `U+0000` | Extraction/encoding corruption | 0 (4 fixed) | Resolved |
-| R6 min_useful_length | `char_count >= 50` | Fragment too short to carry a policy statement | 11 | Review (complete headings, not broken tails) |
+| R6 min_useful_length | `char_count >= 50` | Fragment too short to carry a policy statement | 11 | Review (10 complete headings, 1 sentence fragment) |
 | R7 answering_gate | `approved_for_answering == False` for every K2 | A candidate answerable before review (RAI1/RAI4) | 0 | Hard fail - control confirmed |
 
-R6 interpretation: after re-chunking, the 11 remaining short chunks are complete section or page
+R6 interpretation: after re-chunking, 10 of the 11 remaining short chunks are complete section or page
 titles (for example `UTM LIBRARY BORROWING`, `UTM-IR / UTMIR`, `ISO 9001: 2015`), not mid-sentence
-tails. Each is also carried into the following chunk through the chunk overlap, so no heading is
+tails. Each of these is also carried into the following chunk through the chunk overlap, so no heading is
 orphaned from its content. They are valid short units, kept as retrieval anchors.
+The other one, `S02-p029-c004` ("History in their Library Account."), is the end of a sentence from the
+previous chunk. S02 was not re-chunked, so it stays in K2 for review and is blocked from answering.
 
 Missing, corrupted, noisy, inconsistent, stale and uncertain summary: missing fields = 0;
-corrupted/encoding = 0 (fixed); OCR divider noise = 0 remaining (excluded); broken fragments = 0
-(re-chunked; 11 complete headings remain); exact duplicate = 0; stale/applicability = unresolved
+corrupted/encoding = 0 (fixed); OCR divider noise = 0 remaining (excluded); broken fragments = 0 in S17
+(re-chunked) and 1 in S02 (`S02-p029-c004`, held for review); 10 complete headings remain; exact duplicate = 0; stale/applicability = unresolved
 (S17 2025 vs S02 2026/2027), held for review.
 
 ---
@@ -171,7 +173,7 @@ required is in `docs/week4_rights_verification.md`.
 
 | Issue | Evidence | Action | Owner / timing | Residual risk |
 |---|---|---|---|---|
-| S17 broken fragments | 20 chunks under 50 chars | Re-chunked with overlap; trailing-merge | Done (this review) | Resolved; 11 complete headings remain as anchors |
+| S17 broken fragments | 19 S17 chunks under 50 chars (20 with 1 S02 chunk) | Re-chunked with overlap; trailing-merge | Done (this review) | Resolved for S17; 10 complete headings remain as anchors. `S02-p029-c004` stays in K2 for review |
 | S17 navigation noise | 7 cover/divider pages | Dropped and logged; section captured as `faq_section` | Done | Resolved |
 | S02 OCR divider noise | 5 garbled chunks, pages 17/24/27 | Confirmed non-text dividers; excluded and logged | Done | Resolved |
 | Lost symbol / duplicate | 4 `U+FFFD`; 1 page-32 repeat | Symbol stripped; duplicate removed in reconstruction | Done | Resolved |

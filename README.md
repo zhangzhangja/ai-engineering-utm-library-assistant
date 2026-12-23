@@ -79,10 +79,10 @@ The Week 2 and Week 3 diagrams use the same question-and-answer flow (A1-A6 and 
 ### Reproducing the Colab run
 
 1. Open `notebooks/week3_pipeline.ipynb` in Google Colab.
-2. One-time setup: place `UTM Library Handbook 2026-2027.pdf` and `UTM Library FAQs 2025 Compilation.pdf` in your Google Drive folder `MyDrive/AE_Lab3/inputs/`. Cell 2 mounts Drive and copies them into the workspace automatically (it falls back to manual upload only if that folder is empty).
+2. One-time setup: place `UTM Library Handbook 2026-2027.pdf` and `UTM Library FAQs 2025 Compilation.pdf` in your Google Drive folder `MyDrive/AE_Labs/AE_Lab3/inputs/`. Cell 2 mounts Drive and copies them into the workspace automatically (it falls back to manual upload only if that folder is empty).
 3. Run all cells from top to bottom.
 4. Confirm `FINAL CHECKPOINT PASS` in the final validation cell.
-5. Cell 26 saves the artefact ZIP to `MyDrive/AE_Lab3/outputs/`, overwriting the previous one each run. Keep it private unless redistribution permission is confirmed.
+5. Cell 26 saves the artefact ZIP to `MyDrive/AE_Labs/AE_Lab3/outputs/`, overwriting the previous one each run. Keep it private unless redistribution permission is confirmed.
 
 ## Week 4 Data Quality and Responsible Data Review
 
@@ -93,7 +93,8 @@ combined (418 chunks) and reduced to a reviewed corpus of 373 chunks (S17 311, S
 Remediation applied (all recorded, none silent):
 
 - S17 re-chunked with overlap (paragraph/sentence aware, size 500, overlap 80): broken fragments such
-  as `ties.` or `Lumpur` are gone; 20 fragments became 11 complete headings.
+  as `ties.` or `Lumpur` are gone; the count of short chunks fell from 20 to 11
+  (10 complete headings and 1 S02 sentence fragment, `S02-p029-c004`, held in K2 for review).
 - 7 S17 FAQ navigation pages (cover + section dividers) and 5 S02 chunks from 3 divider photo pages excluded and
   logged ([excluded-records log](docs/week4_excluded_records.csv)); divider titles kept as
   `faq_section` / `handbook_section` topic tags.
@@ -113,7 +114,7 @@ Headline findings (full evidence in the report):
 
 - Completeness and traceability pass: 0 of 373 chunks miss text, source id, URL, page or version.
   Nothing is answerable before review (`approved_for_answering = False` for all K2 candidates).
-- Extraction noise resolved: replacement-character and broken-fragment issues cleared; the
+- Extraction noise resolved: replacement-character and S17 broken-fragment issues cleared; the
   OCR-garbled handbook pages were confirmed to be decorative dividers, not lost policy text.
 - Representation signal: the primary authority S02 is 16.6 percent of chunks (19 policy pages) versus
   supplementary S17 at 83.4 percent, driven by the handbook being an image-only, photo-heavy source.
